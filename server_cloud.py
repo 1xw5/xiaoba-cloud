@@ -4,7 +4,7 @@
 """
 import json, socket, queue, base64, io, re, threading, time, os
 from pathlib import Path
-from flask import Flask, request, render_template, Response, jsonify, send_from_directory
+from flask import Flask, request, Response, jsonify, send_from_directory, send_file
 
 # ===== 配置 =====
 BASE_DIR = Path(__file__).resolve().parent
@@ -130,7 +130,10 @@ def run_agent(question, q_in):
 # ===== 路由 =====
 @app.route("/")
 def index():
-    return render_template("index.html", ip="", port=8080)
+    html_path = BASE_DIR / "web" / "index.html"
+    if html_path.exists():
+        return send_file(str(html_path))
+    return "小八助手云服务运行中", 200
 
 @app.route("/chat", methods=["POST"])
 def chat():
