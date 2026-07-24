@@ -1,4 +1,4 @@
-flask>=3.0
-openai>=1.0
-matplotlib>=3.0
+flask
+openai
+matplotlib
 gunicorn
